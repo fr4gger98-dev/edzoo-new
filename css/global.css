@@ -1,0 +1,94 @@
+/* =========================================================
+   GLOBAL — design tokens, reset, typography, shared utilities
+   Loaded once by index.html. Every component relies on these
+   CSS variables and base classes, so this file must load first.
+   ========================================================= */
+
+:root{
+  --navy:#1B2450;
+  --navy-deep:#11152C;
+  --paper:#FFFFFF;
+  --paper-alt:#F5F6FA;
+  --line:#E4E6EE;
+  --text:#20233A;
+  --text-soft:#5D6178;
+  --text-faint:#9296AC;
+  --accent:#CE135D;
+  --accent-2:#E38A44;
+  --maxw:1200px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+
+h1,h2,h3,h4{
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  color:var(--navy);
+}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+::selection{background:var(--accent);color:#fff;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;text-transform:uppercase;letter-spacing:0.16em;
+  color:var(--text-soft);
+  margin-bottom:20px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);display:inline-block;}
+
+/* ---------- Buttons (shared across navbar / hero / services / cta / contact) ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:15px 30px;
+  border-radius:2px;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:14.5px;letter-spacing:0.01em;
+  border:1px solid transparent;
+  transition:background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--accent);transform:translateY(-1px);}
+.btn-ghost{border-color:var(--navy);color:var(--navy);}
+.btn-ghost:hover{background:var(--navy);color:#fff;}
+.btn-onlight{border-color:rgba(255,255,255,0.35);color:#fff;}
+.btn-onlight:hover{background:#fff;color:var(--navy);border-color:#fff;}
+.btn-sm{padding:11px 20px;font-size:13px;}
+.btn .arrow{transition:transform .2s ease;}
+.btn:hover .arrow{transform:translateX(3px);}
+
+/* ---------- Section head (used by about / services) ---------- */
+.section-head{max-width:640px;margin-bottom:52px;}
+.section-head h2{font-size:clamp(28px,3.1vw,40px);line-height:1.15;margin-bottom:16px;}
+.section-head p{color:var(--text-soft);font-size:16.5px;}
+
+/* ---------- Scroll-reveal (driven by js/component-loader.js) ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+
+@media (max-width:980px){
+  .wrap{padding:0 28px;}
+}
+@media (max-width:720px){
+  footer .wrap{padding:0 24px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important;}
+}

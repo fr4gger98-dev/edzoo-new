@@ -1,0 +1,1567 @@
+/*=========================================================
+  HERO.CSS — PART 1
+  Layout • Background • Typography • Buttons • Meta
+==========================================================*/
+
+/*========================
+  HERO
+=========================*/
+
+.hero{
+    position: relative;
+    overflow: hidden;
+    padding: 128px 0 32px;
+    min-height: 80vh;
+    max-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    isolation: isolate;
+}
+
+.container{
+    width:min(1280px,92%);
+    margin:auto;
+}
+
+/*========================
+  GRID
+=========================*/
+
+.hero .container{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:60px;
+    max-height: calc(80vh - 160px);
+}
+
+/*========================
+  BACKGROUND
+=========================*/
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+}
+
+/* soft gradient */
+
+.hero-gradient{
+
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    right:-250px;
+    top:-300px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(circle,
+        rgba(93,114,255,.15),
+        transparent 72%);
+}
+
+/* grid */
+
+.hero-grid{
+
+    position:absolute;
+    inset:0;
+
+    background-image:
+
+        linear-gradient(rgba(17,24,39,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17,24,39,.045) 1px, transparent 1px);
+
+    background-size:42px 42px;
+
+    mask-image:
+        radial-gradient(circle at center,
+        black 35%,
+        transparent 95%);
+
+    opacity:.65;
+}
+
+/* subtle noise */
+
+.hero-noise{
+
+    position:absolute;
+    inset:0;
+
+    opacity:.03;
+
+    background-image:
+        radial-gradient(circle,#000 1px,transparent 1px);
+
+    background-size:8px 8px;
+}
+
+/*========================
+  CONTENT
+=========================*/
+
+.hero-content{
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+/*========================
+  LABEL
+=========================*/
+
+.hero-label{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    background:#ffffff;
+
+    border:1px solid rgba(17,24,39,.08);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:.16em;
+
+    text-transform:uppercase;
+
+    color:var(--accent);
+
+    margin-bottom:18px;
+}
+
+.hero-label::before{
+
+    content:"";
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--accent);
+
+    box-shadow:0 0 10px var(--accent);
+}
+
+/*========================
+  HEADING
+=========================*/
+
+.hero h1{
+
+    font-size:clamp(2.2rem,3.6vw,3.6rem);
+
+    line-height:1.05;
+
+    font-weight:800;
+
+    color:var(--navy);
+
+    letter-spacing:-.03em;
+
+    margin-bottom:16px;
+}
+
+.hero h1 span{
+
+    color:var(--accent);
+
+    position:relative;
+}
+
+.hero h1 span::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:4px;
+
+    width:100%;
+    height:8px;
+
+    background:rgba(93,114,255,.12);
+
+    z-index:-1;
+}
+
+/*========================
+  PARAGRAPH
+=========================*/
+
+.hero p{
+
+    max-width:560px;
+
+    font-size:16px;
+
+    line-height:1.6;
+
+    color:var(--text-soft);
+
+    margin-bottom:22px;
+}
+
+/*========================
+  BUTTONS
+=========================*/
+
+.hero-buttons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:14px;
+
+    margin-bottom:26px;
+}
+
+/*========================
+  BUTTON BASE
+=========================*/
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:14px 28px;
+
+    border-radius:999px;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    font-size:14.5px;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/*========================
+  PRIMARY
+=========================*/
+
+.btn-primary{
+
+    background:var(--navy);
+
+    color:#fff;
+
+    box-shadow:
+        0 12px 28px rgba(15,23,42,.15);
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 20px 36px rgba(15,23,42,.25);
+}
+
+.btn-primary::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,.25),
+            transparent);
+
+    transform:translateX(-100%);
+}
+
+.btn-primary:hover::before{
+
+    transform:translateX(200%);
+
+    transition:1s;
+}
+
+/*========================
+  SECONDARY
+=========================*/
+
+.btn-secondary{
+
+    color:var(--navy);
+
+    background:#fff;
+
+    border:1px solid rgba(17,24,39,.08);
+}
+
+.btn-secondary:hover{
+
+    background:#111827;
+
+    color:#fff;
+
+    transform:translateY(-4px);
+}
+
+/*========================
+  META BAR
+=========================*/
+
+.hero-meta{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:22px;
+
+    flex-wrap:wrap;
+
+    padding-top:20px;
+
+    border-top:1px solid rgba(17,24,39,.08);
+}
+
+/*========================
+  ITEM
+=========================*/
+
+.meta-item{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+}
+
+.meta-item .number{
+
+    font-size:22px;
+
+    font-weight:800;
+
+    color:var(--navy);
+}
+
+.meta-item .text{
+
+    font-size:11px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.16em;
+
+    color:#64748b;
+}
+
+/*========================
+  DIVIDER
+=========================*/
+
+.divider{
+
+    width:1px;
+
+    height:32px;
+
+    background:rgba(17,24,39,.08);
+}
+
+/*========================
+  SCROLL INDICATOR
+=========================*/
+
+.scroll-indicator{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:18px;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:10px;
+}
+
+.scroll-indicator span{
+
+    font-size:10px;
+
+    letter-spacing:.22em;
+
+    text-transform:uppercase;
+
+    color:#94a3b8;
+}
+
+.scroll-line{
+
+    width:2px;
+
+    height:50px;
+
+    background:rgba(17,24,39,.08);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.scroll-dot{
+
+    position:absolute;
+
+    width:100%;
+
+    height:14px;
+
+    background:var(--accent);
+
+    animation:scrollMove 2s infinite;
+}
+
+/*========================
+  ENTRANCE
+=========================*/
+
+.hero-content>*{
+
+    opacity:0;
+
+    transform:translateY(24px);
+
+    animation:fadeUp .7s forwards;
+}
+
+.hero-label{
+    animation-delay:.1s;
+}
+
+.hero h1{
+    animation-delay:.22s;
+}
+
+.hero p{
+    animation-delay:.34s;
+}
+
+.hero-buttons{
+    animation-delay:.46s;
+}
+
+.hero-meta{
+    animation-delay:.58s;
+}
+
+/*========================
+  KEYFRAMES
+=========================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(28px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes scrollMove{
+
+    0%{
+
+        transform:translateY(-16px);
+
+        opacity:0;
+    }
+
+    50%{
+
+        opacity:1;
+    }
+
+    100%{
+
+        transform:translateY(52px);
+
+        opacity:0;
+    }
+
+}
+/* ===========================================================
+   HERO VISUAL
+   Part 2 – Pipeline UI, Floating Tags & Animations
+===========================================================*/
+
+.hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    max-height: calc(80vh - 160px);
+}
+
+/* ===========================================================
+   SYSTEM WINDOW
+===========================================================*/
+
+.system-window{
+    position:relative;
+    width:100%;
+    max-width:480px;
+    max-height: calc(80vh - 196px);
+    border-radius:22px;
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+
+    background:rgba(255,255,255,.65);
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+
+    border:1px solid rgba(255,255,255,.45);
+
+    box-shadow:
+        0 30px 70px rgba(12,25,65,.15),
+        inset 0 1px rgba(255,255,255,.55);
+
+    animation:windowFloat 8s ease-in-out infinite;
+}
+
+/* ===========================================================
+   HEADER
+===========================================================*/
+
+.window-header{
+
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    padding:10px 16px;
+
+    border-bottom:1px solid rgba(17,17,17,.08);
+
+    background:rgba(255,255,255,.35);
+
+    flex-shrink:0;
+}
+
+.window-header span{
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+}
+
+.window-header span:nth-child(1){
+    background:#ff5f57;
+}
+
+.window-header span:nth-child(2){
+    background:#febc2e;
+}
+
+.window-header span:nth-child(3){
+    background:#28c840;
+}
+
+/* ===========================================================
+   PIPELINE
+===========================================================*/
+
+.pipeline{
+
+    display:flex;
+    flex-direction:column;
+
+    padding:12px 20px;
+    gap:5px;
+
+    position:relative;
+
+    flex:1;
+    min-height:0;
+
+    overflow:hidden;
+}
+
+/* ===========================================================
+   CARD
+===========================================================*/
+
+.pipeline-card{
+
+    position:relative;
+
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+
+    gap:12px;
+
+    padding:8px 20px;
+
+    border-radius:999px;
+
+    background:#fff;
+
+    border:1px solid rgba(15,23,42,.08);
+
+    transition:
+        transform .45s,
+        box-shadow .45s,
+        border-color .45s,
+        background .45s;
+
+    cursor:pointer;
+
+    flex-shrink:0;
+}
+
+.pipeline-card::before{
+
+    content:"";
+
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    flex-shrink:0;
+
+    background:var(--accent);
+
+    box-shadow:0 0 0 3px rgba(93,114,255,.12);
+}
+
+.pipeline-text{
+
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+
+    min-width:0;
+}
+
+.pipeline-card h4{
+
+    margin:0;
+
+    font-size:13px;
+    font-weight:600;
+
+    color:var(--navy);
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.pipeline-card small{
+
+    font-size:11px;
+
+    color:var(--text-soft);
+}
+
+/* ===========================================================
+   HOVER
+===========================================================*/
+
+.pipeline-card:hover{
+
+    transform:translateX(10px);
+
+    background:#fff;
+
+    border-color:rgba(50,90,255,.18);
+
+    box-shadow:
+        0 14px 34px rgba(0,0,0,.08);
+}
+
+/* ===========================================================
+   INDIVIDUAL COLORS
+===========================================================*/
+
+.marketing::before{
+    background:#5b5bd6;
+    box-shadow:0 0 0 3px rgba(91,91,214,.14);
+}
+
+.website::before{
+    background:#3ca8ff;
+    box-shadow:0 0 0 3px rgba(60,168,255,.14);
+}
+
+.crm::before{
+    background:#14b86d;
+    box-shadow:0 0 0 3px rgba(20,184,109,.14);
+}
+
+.devops::before{
+    background:#f97316;
+    box-shadow:0 0 0 3px rgba(249,115,22,.14);
+}
+
+.leads::before{
+    background:#d946ef;
+    box-shadow:0 0 0 3px rgba(217,70,239,.14);
+}
+
+/* ===========================================================
+   CONNECTING LINE
+===========================================================*/
+
+.pipeline-line{
+
+    width:2px;
+
+    height:8px;
+
+    margin:auto;
+
+    position:relative;
+
+    flex-shrink:0;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,.08),
+        rgba(60,100,255,.45),
+        rgba(0,0,0,.08)
+    );
+
+    overflow:hidden;
+}
+
+.pipeline-line::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:-20px;
+    left:0;
+
+    width:100%;
+    height:20px;
+
+    background:#4f7cff;
+
+    animation:flowDown 3s linear infinite;
+}
+
+/* ===========================================================
+   FLOATING TAGS
+===========================================================*/
+
+.floating-tag{
+
+    position:absolute;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.8);
+
+    backdrop-filter:blur(16px);
+
+    border:1px solid rgba(255,255,255,.5);
+
+    box-shadow:0 12px 26px rgba(0,0,0,.08);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    color:var(--navy);
+
+    white-space:nowrap;
+}
+
+/* positions */
+
+.tag-1{
+
+    top:8%;
+    left:-30px;
+
+    animation:tagFloat1 7s ease-in-out infinite;
+}
+
+.tag-2{
+
+    top:26%;
+    right:-34px;
+
+    animation:tagFloat2 8s ease-in-out infinite;
+}
+
+.tag-3{
+
+    bottom:20%;
+    left:-42px;
+
+    animation:tagFloat3 6.5s ease-in-out infinite;
+}
+
+.tag-4{
+
+    bottom:4%;
+    right:-30px;
+
+    animation:tagFloat4 9s ease-in-out infinite;
+}
+
+/* ===========================================================
+   GLOW
+===========================================================*/
+
+.system-window::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-80px;
+
+    z-index:-1;
+
+    background:
+
+        radial-gradient(circle,
+        rgba(93,118,255,.20),
+        transparent 70%);
+
+    filter:blur(70px);
+}
+
+/* ===========================================================
+   WINDOW FLOAT
+===========================================================*/
+
+@keyframes windowFloat{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* ===========================================================
+   FLOW ANIMATION
+===========================================================*/
+
+@keyframes flowDown{
+
+    from{
+
+        transform:translateY(0);
+    }
+
+    to{
+
+        transform:translateY(40px);
+    }
+
+}
+
+/* ===========================================================
+   TAG FLOATS
+===========================================================*/
+
+@keyframes tagFloat1{
+
+    0%,100%{
+
+        transform:translateY(0px);
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+    }
+
+}
+
+@keyframes tagFloat2{
+
+    0%,100%{
+
+        transform:translateY(0px);
+    }
+
+    50%{
+
+        transform:translateY(12px);
+    }
+
+}
+
+@keyframes tagFloat3{
+
+    0%,100%{
+
+        transform:translateY(0px);
+    }
+
+    50%{
+
+        transform:translateY(-9px);
+    }
+
+}
+
+@keyframes tagFloat4{
+
+    0%,100%{
+
+        transform:translateY(0px);
+    }
+
+    50%{
+
+        transform:translateY(10px);
+    }
+
+}
+
+/* ===========================================================
+   CARD ENTRANCE
+===========================================================*/
+
+.pipeline-card{
+
+    opacity:0;
+
+    transform:translateY(32px);
+
+    animation:cardReveal .7s forwards;
+}
+
+.pipeline-card:nth-child(1){
+
+    animation-delay:.12s;
+}
+
+.pipeline-card:nth-child(3){
+
+    animation-delay:.24s;
+}
+
+.pipeline-card:nth-child(5){
+
+    animation-delay:.36s;
+}
+
+.pipeline-card:nth-child(7){
+
+    animation-delay:.48s;
+}
+
+.pipeline-card:nth-child(9){
+
+    animation-delay:.60s;
+}
+
+@keyframes cardReveal{
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+
+}
+
+/* ===========================================================
+   HOVER GLOW
+===========================================================*/
+
+.pipeline-card:hover::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-1px;
+
+    border-radius:999px;
+
+    border:1px solid rgba(94,114,255,.25);
+
+    pointer-events:none;
+
+    animation:pulseGlow 1.4s infinite;
+}
+
+@keyframes pulseGlow{
+
+    0%{
+
+        opacity:.2;
+    }
+
+    50%{
+
+        opacity:1;
+    }
+
+    100%{
+
+        opacity:.2;
+    }
+
+}
+/*=========================================================
+  HERO.CSS — PART 3
+  Responsive • Accessibility • Reduced Motion • Polish
+==========================================================*/
+
+/*=========================================================
+  LARGE DESKTOP
+==========================================================*/
+
+@media (max-width:1400px){
+
+    .hero{
+        padding:120px 0 28px;
+    }
+
+    .hero .container{
+        gap:48px;
+    }
+
+    .hero h1{
+        font-size:clamp(2rem,3.2vw,3.2rem);
+    }
+
+}
+
+/*=========================================================
+  LAPTOP
+==========================================================*/
+
+@media (max-width:1200px){
+
+    .hero{
+        padding:112px 0 24px;
+    }
+
+    .hero .container{
+        gap:40px;
+    }
+
+    .system-window{
+        max-width:440px;
+    }
+
+    .pipeline{
+        padding:10px 16px;
+    }
+
+    .pipeline-card{
+        padding:7px 16px;
+    }
+
+}
+
+/*=========================================================
+  TABLET
+==========================================================*/
+
+@media (max-width:992px){
+
+    .hero{
+        padding:110px 0 50px;
+        min-height:auto;
+        max-height:none;
+        display:block;
+    }
+
+    .hero .container{
+
+        grid-template-columns:1fr;
+
+        gap:50px;
+
+        text-align:center;
+
+        max-height:none;
+    }
+
+    .hero-content{
+
+        align-items:center;
+    }
+
+    .hero p{
+        max-width:600px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero-meta{
+        justify-content:center;
+    }
+
+    .hero-visual{
+        max-height:none;
+    }
+
+    .system-window{
+        max-width:600px;
+        max-height:none;
+        margin:auto;
+    }
+
+    .pipeline{
+        overflow-y:visible;
+        max-height:none;
+        flex:none;
+    }
+
+    .floating-tag{
+
+        transform:scale(.9);
+    }
+
+}
+
+/*=========================================================
+  MOBILE
+==========================================================*/
+
+@media (max-width:768px){
+
+    .hero{
+
+        padding:100px 0 60px;
+    }
+
+    .hero h1{
+
+        font-size:2.2rem;
+
+        line-height:1.1;
+    }
+
+    .hero p{
+
+        font-size:15.5px;
+
+        line-height:1.6;
+    }
+
+    .hero-buttons{
+
+        width:100%;
+
+        flex-direction:column;
+    }
+
+    .btn{
+
+        width:100%;
+    }
+
+    .hero-meta{
+
+        gap:16px;
+
+        padding-top:22px;
+    }
+
+    .divider{
+
+        display:none;
+    }
+
+    .meta-item{
+
+        flex:1 1 calc(50% - 16px);
+    }
+
+    .meta-item .number{
+
+        font-size:22px;
+    }
+
+    .system-window{
+
+        border-radius:18px;
+    }
+
+    .pipeline{
+
+        padding:16px;
+        gap:8px;
+    }
+
+    .pipeline-card{
+
+        padding:11px 16px;
+    }
+
+    .pipeline-card h4{
+
+        font-size:14px;
+    }
+
+    .pipeline-card small{
+
+        font-size:12px;
+    }
+
+    .pipeline-line{
+
+        height:12px;
+    }
+
+    .floating-tag{
+
+        display:none;
+    }
+
+}
+
+/*=========================================================
+  SMALL MOBILE
+==========================================================*/
+
+@media (max-width:480px){
+
+    .hero{
+
+        padding:90px 0 45px;
+    }
+
+    .hero-label{
+
+        font-size:10px;
+
+        padding:7px 12px;
+
+        letter-spacing:.14em;
+    }
+
+    .hero h1{
+
+        font-size:1.9rem;
+    }
+
+    .hero p{
+
+        font-size:14.5px;
+    }
+
+    .hero-meta{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        width:100%;
+    }
+
+    .meta-item{
+
+        width:100%;
+    }
+
+    .scroll-indicator{
+
+        display:none;
+    }
+
+}
+
+/*=========================================================
+  SHORT VIEWPORT SAFETY (height-based)
+==========================================================*/
+
+@media (max-height:760px){
+
+    .pipeline{
+        padding:8px 18px;
+        gap:3px;
+    }
+
+    .pipeline-card{
+        padding:6px 18px;
+    }
+
+    .pipeline-card h4{
+        font-size:12px;
+    }
+
+    .pipeline-card small{
+        font-size:10px;
+    }
+
+    .pipeline-line{
+        height:5px;
+    }
+
+    .window-header{
+        padding:8px 16px;
+    }
+
+}
+
+/*=========================================================
+  HOVER DEVICES ONLY
+==========================================================*/
+
+@media (hover:hover){
+
+    .pipeline-card:hover{
+
+        transform:
+            translateX(12px)
+            scale(1.015);
+    }
+
+    .btn:hover{
+
+        transform:
+            translateY(-3px);
+    }
+
+}
+
+/*=========================================================
+  TOUCH DEVICES
+==========================================================*/
+
+@media (hover:none){
+
+    .pipeline-card:hover{
+
+        transform:none;
+    }
+
+    .btn:hover{
+
+        transform:none;
+    }
+
+}
+
+/*=========================================================
+  ACCESSIBILITY
+==========================================================*/
+
+.btn:focus-visible,
+.pipeline-card:focus-visible{
+
+    outline:3px solid var(--accent);
+
+    outline-offset:4px;
+}
+
+.hero a{
+
+    -webkit-tap-highlight-color:transparent;
+}
+
+/*=========================================================
+  SELECTION
+==========================================================*/
+
+.hero ::selection{
+
+    background:var(--accent);
+
+    color:#fff;
+}
+
+/*=========================================================
+  SCROLLBAR (WEBKIT)
+==========================================================*/
+
+.hero ::-webkit-scrollbar{
+
+    width:8px;
+}
+
+.hero ::-webkit-scrollbar-thumb{
+
+    background:rgba(0,0,0,.15);
+
+    border-radius:999px;
+}
+
+/*=========================================================
+  REDUCED MOTION
+==========================================================*/
+
+@media (prefers-reduced-motion:reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+    }
+
+    .system-window{
+
+        transform:none !important;
+    }
+
+    .pipeline-card{
+
+        opacity:1 !important;
+
+        transform:none !important;
+    }
+
+    .scroll-dot{
+
+        display:none;
+    }
+
+}
+
+/*=========================================================
+  PRINT
+==========================================================*/
+
+@media print{
+
+    .hero{
+
+        background:#fff;
+
+        color:#000;
+
+        padding:20px 0;
+    }
+
+    .hero-bg,
+    .floating-tag,
+    .scroll-indicator{
+
+        display:none;
+    }
+
+    .hero .container{
+
+        display:block;
+    }
+
+    .hero-buttons{
+
+        display:none;
+    }
+
+}
+
+/*=========================================================
+  EXTRA POLISH
+==========================================================*/
+
+.hero{
+
+    contain:layout paint;
+}
+
+.system-window{
+
+    will-change:transform;
+}
+
+.pipeline-card{
+
+    will-change:transform;
+}
+
+.floating-tag{
+
+    will-change:transform;
+}
+
+.hero-gradient{
+
+    pointer-events:none;
+}
+
+.hero-grid{
+
+    pointer-events:none;
+}
+
+.hero-noise{
+
+    pointer-events:none;
+}

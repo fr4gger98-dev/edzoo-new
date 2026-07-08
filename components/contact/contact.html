@@ -1,0 +1,51 @@
+<section class="contact" id="contact">
+  <div class="wrap contact-grid reveal">
+    <div class="contact-info">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's map your stack.</h2>
+      <p>Share a bit about your business and which services you're curious about — we'll reply within one business day.</p>
+      <div class="contact-detail"><span class="mono">Email</span><span class="val">hello@stackframe.example</span></div>
+      <div class="contact-detail"><span class="mono">Phone</span><span class="val">+91 00000 00000</span></div>
+      <div class="contact-detail"><span class="mono">Office</span><span class="val">Jaipur, Rajasthan, India</span></div>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="fname">Full name</label>
+          <input id="fname" name="fname" type="text" placeholder="Your name" required>
+          <span class="field-error" data-error-for="fname"></span>
+        </div>
+        <div class="field">
+          <label for="femail">Work email</label>
+          <input id="femail" name="femail" type="email" placeholder="you@company.com" required>
+          <span class="field-error" data-error-for="femail"></span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fcompany">Company</label>
+          <input id="fcompany" name="fcompany" type="text" placeholder="Company name">
+        </div>
+        <div class="field">
+          <label for="fservice">Service interested in</label>
+          <select id="fservice" name="fservice">
+            <option>Digital Marketing</option>
+            <option>Website Development</option>
+            <option>ERP &amp; CRM Solutions</option>
+            <option>Git &amp; DevOps</option>
+            <option>Lead Generation</option>
+            <option>Not sure yet — need guidance</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:20px;">
+        <label for="fmsg">Tell us about your project</label>
+        <textarea id="fmsg" name="fmsg" placeholder="What are you trying to solve?" required></textarea>
+        <span class="field-error" data-error-for="fmsg"></span>
+      </div>
+      <button type="submit" class="btn btn-primary">Send message</button>
+      <p class="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
